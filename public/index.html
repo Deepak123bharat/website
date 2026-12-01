@@ -36,13 +36,18 @@
   </style>
   <noscript><style>#root[data-prerendered] { visibility: visible; }</style></noscript>
   <script>
-    // Apply the theme before first paint: the visitor's saved choice, else light.
+    // Resolve the theme before first paint to avoid a flash on dark devices.
     (function () {
-      var theme = "light";
+      var choice;
       try {
-        theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+        choice = localStorage.getItem("theme");
       } catch (e) {}
-      document.documentElement.setAttribute("data-theme", theme);
+      var preference = choice === "dark" || choice === "light" ? choice : "system";
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
+      document.documentElement.dataset.themePreference = preference;
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#211c19" : "#ffffff";
     })();
   </script>
 </head>

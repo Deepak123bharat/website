@@ -27,7 +27,8 @@ export default function Navbar({ openGuide }) {
         onClick={() => setOpen(false)}>{item.label}</a>)}
     </nav>
     <div className="nav-actions"><button className="guide-link" aria-haspopup="dialog" aria-label="Open career guide" onClick={() => {setOpen(false); openGuide();}}>
-      <FiBookOpen /><span className="guide-label">Career guide</span><span className="guide-label-short">Guide</span></button><ThemeToggle />
+      <FiBookOpen /><span className="guide-label">Career guide</span><span className="guide-label-short">Guide</span></button>
+      <ThemeToggle onOpen={() => setOpen(false)} />
       <button ref={menu} className="nav-menu" aria-expanded={open} aria-controls="main-nav"
         aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(value => !value)}>{open ? <FiX /> : <FiMenu />}</button>
     </div>

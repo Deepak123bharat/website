@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useRef } from "react";
 import { FiBookOpen, FiBriefcase, FiCode, FiFileText, FiMousePointer, FiPause, FiPlay } from "react-icons/fi";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { images, profile } from "../../constants";
 import { Artwork, artUrl, usePlayback } from "../../components/Artwork";
+import DeskMotion from "./DeskMotion";
 import "./Header.scss";
 
 const deskObjects = [
@@ -13,6 +14,7 @@ const deskObjects = [
 
 export default function Header({ openGuide }) {
   const { playing, reduced, toggle } = usePlayback();
+  const deskImage = useRef(null);
   return (
     <section className="home-section" id="home" aria-labelledby="intro-name">
       <div className="hero-layout">
@@ -32,8 +34,9 @@ export default function Header({ openGuide }) {
         </div>
         <figure className="studio-desk">
           <div className="desk-image">
-            <Artwork scene="studio-desk" poster={artUrl("studio-desk.webp")} loading="eager"
+            <Artwork scene="studio-desk" imageRef={deskImage} poster={artUrl("studio-desk.webp")} loading="eager"
               alt="Illustrated engineering desk with a code monitor, an open notebook, and a document folder" width="1080" height="720" />
+            {playing && <DeskMotion imageRef={deskImage} />}
             {deskObjects.map(({ id, label, icon: Icon }) => (
               <button type="button" key={id} className={"desk-pin pin-" + id}
                 aria-label={"Explore " + label.toLowerCase()} aria-haspopup="dialog" onClick={() => openGuide(id)}>
@@ -43,8 +46,8 @@ export default function Header({ openGuide }) {
           </div>
           <figcaption><span><FiMousePointer aria-hidden="true" />Select an object to explore my work.</span>
             <button type="button" onClick={toggle} disabled={reduced}
-              aria-label={playing ? "Pause all animations" : "Play all animations"}>
-              {playing ? <FiPause /> : <FiPlay />}{reduced ? "Reduced motion" : playing ? "Pause motion" : "Play motion"}
+              aria-label={reduced ? "Animations disabled by your reduced-motion setting" : playing ? "Pause all animations" : "Play all animations"}>
+              {playing ? <FiPause /> : <FiPlay />}{reduced ? "Reduced motion" : playing ? "Pause animation" : "Play animation"}
             </button>
           </figcaption>
         </figure>

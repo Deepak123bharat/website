@@ -26,12 +26,12 @@ export function PlaybackProvider({ children }) {
 
 export const artUrl = name => `${process.env.PUBLIC_URL || ""}/anime/${name}`;
 
-export function Artwork({ scene, gif, poster, alt = "", loading = "lazy", ...props }) {
+export function Artwork({ scene, gif, poster, alt = "", loading = "lazy", imageRef, ...props }) {
   const { playing } = usePlayback();
   const still = poster || artUrl(scene + ".png");
   return <picture className="artwork">
     <source media={query} srcSet={still} />
-    <img {...props} alt={alt} loading={loading} draggable="false"
+    <img {...props} ref={imageRef} alt={alt} loading={loading} draggable="false"
       src={playing ? (gif || artUrl(scene + ".gif")) : still} />
   </picture>;
 }

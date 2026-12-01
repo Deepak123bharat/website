@@ -29,6 +29,8 @@
 .desk-image {position:relative; aspect-ratio:1.5; background:var(--tint); overflow:hidden;
   img {display:block; width:100%; height:100%; object-fit:cover;}
 }
+.desk-motion {position:absolute; top:0; left:0; width:calc(100% * 550 / 1080); height:auto; pointer-events:none;}
+@media (prefers-reduced-motion: reduce) { .desk-motion {display:none;} }
 .desk-pin {position:absolute; display:flex; align-items:center; justify-content:center; gap:.4rem;
   min-height:34px; padding:.45rem .7rem; transform:translate(-50%,-50%); color:#63310f;
   background:#fffffff2; border:1px solid #ad692f; border-radius:6px; font-size:.875rem; font-weight:700;

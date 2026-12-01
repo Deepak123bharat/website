@@ -13,7 +13,7 @@ const NavigationDots = ({ active }) => (
         style={
           active === item.id ? { backgroundColor: "var(--secondary-color)" } : {}
         }
-      />
+      ><span className="sr-only">{item.label}</span></a>
     ))}
   </div>
 );

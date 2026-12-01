@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <link rel="icon" type="image/jpeg" href="%PUBLIC_URL%/deepak.jpg" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description"
     content="Deepak Rathore, Senior Software Engineer. Full-stack engineer with 6 years building web apps and APIs in Go, Node.js, TypeScript, React/Next.js, and PostgreSQL." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -36,11 +36,11 @@
   </style>
   <noscript><style>#root[data-prerendered] { visibility: visible; }</style></noscript>
   <script>
-    // Apply the theme before first paint: the visitor's saved choice, else dark.
+    // Apply the theme before first paint: the visitor's saved choice, else light.
     (function () {
-      var theme = "dark";
+      var theme = "light";
       try {
-        theme = localStorage.getItem("theme") || "dark";
+        theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
       } catch (e) {}
       document.documentElement.setAttribute("data-theme", theme);
     })();

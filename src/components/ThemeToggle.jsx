@@ -1,45 +1,16 @@
 import React, { useState } from "react";
-import { HiOutlineMoon, HiOutlineSun } from "react-icons/hi";
+import { FiMoon, FiSun } from "react-icons/fi";
 
-// public/index.html sets data-theme before React loads (saved choice, else
-// dark), so the page never flashes the wrong theme. The build prerenders with
-// no document, where the site's default (dark) applies.
-const currentTheme = () =>
-  typeof document === "undefined" ||
-  document.documentElement.getAttribute("data-theme") === "dark"
-    ? "dark"
-    : "light";
-
-const ThemeToggle = () => {
-  const [theme, setTheme] = useState(currentTheme);
-  const isDark = theme === "dark";
-
-  const toggleTheme = () => {
-    const next = isDark ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch (e) {
-      // Storage can be blocked (e.g. private mode); the theme still applies.
-    }
-    setTheme(next);
+export default function ThemeToggle() {
+  const [dark, setDark] = useState(() => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark");
+  const toggle = () => {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("theme", theme); } catch { /* Storage is optional. */ }
+    setDark(!dark);
   };
-
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={isDark}
-      aria-label="Dark theme"
-      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className={`app__theme-toggle ${isDark ? "is-dark" : ""}`}
-      onClick={toggleTheme}
-    >
-      <span className="app__theme-toggle-knob" aria-hidden="true" />
-      <HiOutlineSun className="app__theme-toggle-sun" aria-hidden="true" />
-      <HiOutlineMoon className="app__theme-toggle-moon" aria-hidden="true" />
-    </button>
-  );
-};
-
-export default ThemeToggle;
+  return <button className="theme-toggle" type="button" role="switch" aria-checked={dark}
+    aria-label="Dark theme" title={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={toggle}>
+    {dark ? <FiSun /> : <FiMoon />}
+  </button>;
+}

@@ -1,6 +1,6 @@
 import React from "react";
 import { AiFillEye, AiFillGithub } from "react-icons/ai";
-import { motion } from "framer-motion";
+import { Artwork } from "../../components/Artwork";
 
 import { AppWrap, MotionWrap } from "../../wrapper";
 import { projects } from "../../constants";
@@ -25,28 +25,17 @@ const Work = () => {
           return (
             <article className="app__work-item app__flex" key={work.title}>
               <div className="app__work-img app__flex">
-                {work.image ? (
+                {work.scene ? (
+                  <Artwork scene={work.scene} alt={work.title} />
+                ) : work.image ? (
                   <img src={work.image} alt={work.title} />
                 ) : (
-                  <div
-                    className="app__work-tile app__flex"
-                    style={{
-                      background: `linear-gradient(135deg, ${work.accent}, #313bac)`,
-                    }}
-                  >
+                  <div className="app__work-tile app__flex">
                     <TileIcon aria-hidden="true" />
                   </div>
                 )}
 
-                <motion.div
-                  whileHover={{ opacity: [0, 1] }}
-                  transition={{
-                    duration: 0.25,
-                    ease: "easeInOut",
-                    staggerChildren: 0.5,
-                  }}
-                  className="app__work-hover app__flex"
-                >
+                <div className="app__work-hover app__flex">
                   {work.projectLink && (
                     <a
                       href={work.projectLink}
@@ -54,14 +43,9 @@ const Work = () => {
                       rel="noreferrer"
                       aria-label={`Visit ${work.title}`}
                     >
-                      <motion.div
-                        whileInView={{ scale: [0, 1] }}
-                        whileHover={{ scale: [1, 0.9] }}
-                        transition={{ duration: 0.25 }}
-                        className="app__flex"
-                      >
+                      <div className="app__flex">
                         <AiFillEye />
-                      </motion.div>
+                      </div>
                     </a>
                   )}
                   {codeHref && (
@@ -71,17 +55,12 @@ const Work = () => {
                       rel="noreferrer"
                       aria-label={codeAriaLabel}
                     >
-                      <motion.div
-                        whileInView={{ scale: [0, 1] }}
-                        whileHover={{ scale: [1, 0.9] }}
-                        transition={{ duration: 0.25 }}
-                        className="app__flex"
-                      >
+                      <div className="app__flex">
                         <AiFillGithub />
-                      </motion.div>
+                      </div>
                     </a>
                   )}
-                </motion.div>
+                </div>
               </div>
 
               <div className="app__work-content app__flex">

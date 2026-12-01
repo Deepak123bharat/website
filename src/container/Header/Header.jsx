@@ -1,115 +1,60 @@
 import React from "react";
-import { motion } from "framer-motion";
-
-import { AppWrap } from "../../wrapper";
+import { FiBookOpen, FiBriefcase, FiCode, FiFileText, FiMousePointer, FiPause, FiPlay } from "react-icons/fi";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { images, profile } from "../../constants";
+import { Artwork, artUrl, usePlayback } from "../../components/Artwork";
 import "./Header.scss";
 
-const ProofItem = ({ value, label, href }) => {
-  const content = (
-    <>
-      <strong>{value}</strong>
-      <span>{label}</span>
-    </>
-  );
-
-  if (!href) return <li>{content}</li>;
-
-  const external = href.startsWith("http");
-  return (
-    <li>
-      <a
-        href={href}
-        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      >
-        {content}
-      </a>
-    </li>
-  );
-};
-
-const scaleVariants = {
-  whileInView: {
-    scale: [0, 1],
-    opacity: [0, 1],
-    transition: {
-      duration: 1,
-      ease: "easeInOut",
-    },
-  },
-};
-
-const circles = [
-  { href: profile.linkedin, icon: images.linkedin, label: "LinkedIn" },
-  { href: profile.resume, icon: images.resume, label: "Resume" },
-  { href: profile.github, icon: images.github, label: "GitHub" },
+const deskObjects = [
+  { id: "work", label: "Projects", icon: FiCode },
+  { id: "experience", label: "Experience", icon: FiBookOpen },
+  { id: "documents", label: "Résumé", icon: FiFileText },
 ];
 
-const Header = () => (
-  <div className="app__header app__flex">
-    <div className="app__header-info">
-      <div className="app__header-intro">
-        <p className="app__intro-eyebrow">{profile.name}</p>
-        <h1 className="app__intro-title">{profile.headline}</h1>
-        <p className="p-text app__intro-body">{profile.intro}</p>
-
-        <ul className="app__intro-proof">
-          {profile.proof.map((item) => (
-            <ProofItem key={item.label} {...item} />
-          ))}
-        </ul>
-
-        <div className="app__intro-actions">
-          <a className="app__btn app__btn--primary" href="#featured">
-            View featured work
-          </a>
-          <a
-            className="app__btn app__btn--ghost"
-            href={profile.resume}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Resume
-          </a>
+export default function Header({ openGuide }) {
+  const { playing, reduced, toggle } = usePlayback();
+  return (
+    <section className="home-section" id="home" aria-labelledby="intro-name">
+      <div className="hero-layout">
+        <div className="hero-copy">
+          <p className="hero-role"><span aria-hidden="true" />Full-stack &amp; AI developer</p>
+          <h1 id="intro-name">Deepak<br/><em>Rathore<span>.</span></em></h1>
+          <p className="hero-intro">I build web apps and APIs, from a returns platform for retailers to AI-assisted feedback triage for Microsoft’s Roslyn team.</p>
+          <div className="hero-actions">
+            <a className="button primary" href="#featured"><FiBriefcase />Explore my work</a>
+            <a className="button" href={profile.resume} target="_blank" rel="noreferrer"><FiFileText />View résumé</a>
+          </div>
+          <div className="hero-byline">
+            <Artwork gif={images.profile} poster={artUrl("profile-poster.png")} alt={profile.name} width="36" height="36" loading="eager" />
+            <a href={profile.github} target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" />GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer"><FaLinkedinIn aria-hidden="true" />LinkedIn</a>
+          </div>
         </div>
+        <figure className="studio-desk">
+          <div className="desk-image">
+            <Artwork scene="studio-desk" poster={artUrl("studio-desk.webp")} loading="eager"
+              alt="Illustrated engineering desk with a code monitor, an open notebook, and a document folder" width="1080" height="720" />
+            {deskObjects.map(({ id, label, icon: Icon }) => (
+              <button type="button" key={id} className={"desk-pin pin-" + id}
+                aria-label={"Explore " + label.toLowerCase()} aria-haspopup="dialog" onClick={() => openGuide(id)}>
+                <Icon aria-hidden="true" />{label}
+              </button>
+            ))}
+          </div>
+          <figcaption><span><FiMousePointer aria-hidden="true" />Select an object to explore my work.</span>
+            <button type="button" onClick={toggle} disabled={reduced}
+              aria-label={playing ? "Pause all animations" : "Play all animations"}>
+              {playing ? <FiPause /> : <FiPlay />}{reduced ? "Reduced motion" : playing ? "Pause motion" : "Play motion"}
+            </button>
+          </figcaption>
+        </figure>
       </div>
-    </div>
-
-    <motion.div
-      whileInView={{ opacity: [0, 1] }}
-      transition={{ duration: 0.5, delayChildren: 0.5 }}
-      className="app__header-img"
-    >
-      <img src={images.profile} alt={profile.name} className="app__header-photo" />
-      <motion.img
-        whileInView={{ scale: [0, 1] }}
-        transition={{ duration: 1, ease: "easeInOut" }}
-        src={images.circle}
-        alt=""
-        className="overlay_circle"
-      />
-    </motion.div>
-
-    <motion.div
-      variants={scaleVariants}
-      whileInView={scaleVariants.whileInView}
-      className="app__header-circles"
-    >
-      {circles.map((circle) => (
-        <div className="circle-cmp app__flex" key={circle.label}>
-          <a
-            href={circle.href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={circle.label}
-            className="app__flex"
-          >
-            <img src={circle.icon} alt={circle.label} className="app__icon-mono" />
-          </a>
-        </div>
-      ))}
-    </motion.div>
-  </div>
-);
-
-export default AppWrap(Header, "home");
+      <ul className="proof-strip" aria-label="Career highlights">
+        {profile.proof.map(item => <li key={item.label}>
+          {item.href ? <a href={item.href}><strong>{item.value}</strong><span>{item.label}</span></a> :
+            <div><strong>{item.value}</strong><span>{item.label}</span></div>}
+        </li>)}
+      </ul>
+    </section>
+  );
+}

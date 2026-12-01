@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 
 import { AppWrap, MotionWrap } from "../../wrapper";
 import { skillGroups } from "../../constants";
@@ -13,9 +12,7 @@ const Skills = () => (
 
     <div className="app__skills-groups">
       {skillGroups.map((group) => (
-        <motion.div
-          whileInView={{ opacity: [0, 1] }}
-          transition={{ duration: 0.5 }}
+        <div
           className="app__skills-group"
           key={group.title}
         >
@@ -31,7 +28,7 @@ const Skills = () => (
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       ))}
     </div>
   </>

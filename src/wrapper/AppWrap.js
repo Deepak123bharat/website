@@ -1,17 +1,9 @@
 import React from "react";
-import { NavigationDots, SocialMedia } from "../components";
 
-const AppWrap = (Component, idName, classNames) =>
-  function HOC() {
-    return (
-      <section id={idName} className={`app__container ${classNames}`}>
-        <SocialMedia />
-        <div className="app__wrapper app__flex">
-          <Component />
-        </div>
-        <NavigationDots active={idName} />
-      </section>
-    );
-  };
+const AppWrap = (Component, id, className = "") => function PortfolioSection() {
+  return <section id={id} className={`app__container ${className}`}>
+    <div className="app__wrapper"><Component /></div>
+  </section>;
+};
 
 export default AppWrap;

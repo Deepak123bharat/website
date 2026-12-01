@@ -36,7 +36,6 @@ import {
   SiTypescript,
 } from "react-icons/si";
 
-import images from "./images";
 
 const referenceLetter =
   "https://drive.google.com/file/d/1wZiDDOlYdZQcWlxejVPmHOZ5rOklM9sa/view?usp=sharing";
@@ -67,7 +66,6 @@ export const profile = {
     "Full-stack and AI developer with 6 years building web apps, APIs and integrations in TypeScript, Go, Python, Node.js, React/Next.js, and PostgreSQL. Built an MCP-based AI triage assistant for Microsoft's Roslyn team and explainable return-fraud scoring for a Shopify returns app, worked on GoKwik's Python RTO risk-score API, and contributed to Microsoft's open-source C# compiler Roslyn and the Kubernetes UI Skyhook Radar. Experienced with webhook-driven integrations and automated testing.",
   email: "dsrdeepak8@gmail.com",
   phone: "+91 7742798638",
-  location: "Jaipur, Rajasthan, India",
   linkedin: "https://www.linkedin.com/in/deepak-singh-rathore-a100aa181/",
   github: "https://github.com/Deepak123bharat",
   resume:
@@ -76,13 +74,13 @@ export const profile = {
 
 // `id` is the section anchor; `label` is the text shown in the navbar.
 export const navItems = [
-  { id: "home", label: "home" },
-  { id: "about", label: "about" },
-  { id: "featured", label: "featured" },
-  { id: "experience", label: "experience" },
-  { id: "skills", label: "skills" },
-  { id: "work", label: "open source" },
-  { id: "contact", label: "contact" },
+  { id: "home", label: "Home" },
+  { id: "featured", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "work", label: "Open source" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const abouts = [
@@ -90,33 +88,30 @@ export const abouts = [
     title: "Full-Stack Developer",
     description:
       "Six years shipping web apps and APIs end to end with Go, Node.js, TypeScript, React, and Next.js.",
-    image: images.about04,
   },
   {
     title: "AI-Assisted Tooling",
     description:
       "An MCP-based triage assistant for Microsoft's Roslyn team: read-only, PII-scrubbed, and built so engineers still make the call.",
-    image: images.about01,
   },
   {
     title: "APIs & Risk Scoring",
     description:
       "GraphQL and REST APIs and webhook integrations, plus explainable return-fraud scoring and a Python RTO API at GoKwik.",
-    image: images.about02,
   },
   {
     title: "Open Source",
     description:
       "Two-time Google Summer of Code intern and contributor to Microsoft's Roslyn C# compiler and the Kubernetes UI Skyhook Radar.",
-    image: images.openSource,
   },
 ];
 
 // Case studies shown in the Featured Work popups. Optional per study:
-// screenshots [{ src, alt, caption }] (register images in images.js) and proof [{ label, href }].
+// screenshots [{ scene, alt, caption }] (artwork in public/anime) and proof [{ label, href }].
 export const featuredWork = [
   {
     id: "triage-assistant",
+    scene: "feedback-triage",
     label: "Professional · Tech Mahindra (Microsoft)",
     title: "AI-Assisted Feedback Triage (MCP)",
     tagline:
@@ -165,6 +160,7 @@ export const featuredWork = [
   },
   {
     id: "return-risk-score",
+    scene: "return-review",
     label: "Professional · LiquiDonate",
     title: "Explainable Return-Fraud Scoring",
     tagline:
@@ -213,6 +209,7 @@ export const featuredWork = [
   },
   {
     id: "manual-returns",
+    scene: "manual-returns-sample",
     label: "Professional · LiquiDonate",
     title: "Manual Returns",
     tagline:
@@ -254,7 +251,7 @@ export const featuredWork = [
     ],
     screenshots: [
       {
-        src: images.manualReturnsSample,
+        scene: "manual-returns-sample",
         alt: "The manual-return form with sample customer, item, weight, RMA ID, and return-method fields.",
         caption:
           "Illustrative recreation of the form with sample data, not a capture of live customer data.",
@@ -265,6 +262,7 @@ export const featuredWork = [
   },
   {
     id: "bungii-delivery",
+    scene: "return-review",
     label: "Professional · LiquiDonate",
     title: "Carrier-Aware Delivery Management",
     tagline:
@@ -309,6 +307,7 @@ export const featuredWork = [
   },
   {
     id: "roslyn-contributions",
+    scene: "compiler-tools",
     label: "Open source · dotnet/roslyn",
     title: "Roslyn Contributions",
     tagline:
@@ -365,6 +364,7 @@ export const featuredWork = [
   },
   {
     id: "dashboard-contributions",
+    scene: "feedback-triage",
     label: "Professional · LiquiDonate",
     title: "Retailer and Nonprofit Dashboard",
     tagline:
@@ -408,7 +408,6 @@ export const experiences = [
     company: "LiquiDonate",
     companyLink: "https://www.liquidonate.com/",
     links: [{ label: "Reference letter from the CTO", href: referenceLetter }],
-    location: "Oakland, CA, USA (Remote)",
     period: "Sep 2025 – Oct 2026",
     product: "Returns Direct (Shopify app) · Retailer & Nonprofit Dashboard",
     points: [
@@ -445,7 +444,6 @@ export const experiences = [
     company: "Tech Mahindra · Client: Microsoft",
     companyLink: "https://www.techmahindra.com/",
     productLink: "https://github.com/dotnet/roslyn",
-    location: "Hyderabad, India",
     period: "Aug 2024 – Aug 2025",
     product: "Roslyn (.NET compiler platform)",
     points: [
@@ -462,7 +460,6 @@ export const experiences = [
     role: "Full Stack Developer",
     company: "Suuchi Inc.",
     productLink: "https://ignitetech.ai/software-library/grid/",
-    location: "Remote, US",
     period: "Jan 2024 – Jul 2024",
     product: "Suuchi GRID (supply chain platform)",
     points: [
@@ -475,7 +472,6 @@ export const experiences = [
     role: "Full Stack Developer",
     company: "GoKwik",
     companyLink: "https://www.gokwik.co/",
-    location: "Bangalore, India",
     period: "Jan 2023 – Jan 2024",
     product: "GoKwik Merchant Dashboard",
     points: [
@@ -488,7 +484,6 @@ export const experiences = [
     role: "Software Development Engineer",
     company: "Global Satellite Engineering",
     productLink: "https://static.gsattrack.com/",
-    location: "Remote, US",
     period: "Sep 2020 – Nov 2022",
     product: "GSatTrack (satellite and GSM tracking)",
     points: [
@@ -661,7 +656,6 @@ export const projects = [
       "13+ merged pull requests in Microsoft's C# compiler and IDE tooling, including .slnx support and crash fixes.",
     tags: ["C# / .NET"],
     icon: SiDotnet,
-    accent: "#512BD4",
     projectLink: "https://github.com/dotnet/roslyn",
     contributionLink: roslynMergedPullRequests,
   },
@@ -671,7 +665,6 @@ export const projects = [
       "5+ merged pull requests for the open-source Kubernetes UI, adding Multus pod network visibility and improving traffic-source selection.",
     tags: ["Kubernetes"],
     icon: SiKubernetes,
-    accent: "#326CE5",
     projectLink: "https://github.com/skyhook-io/radar",
     contributionLink:
       "https://github.com/skyhook-io/radar/pulls?q=is%3Apr+is%3Amerged+author%3ADeepak123bharat",
@@ -681,7 +674,7 @@ export const projects = [
     description:
       "Interactive editing for a Lua schematic and diagram library: connectors with auto-routing, port and grid snapping, shape selection, and grouping.",
     tags: ["Open-Source"],
-    image: images.luaGl,
+    scene: "lua-gl",
     projectLink: "https://lua-gl.rigeda.org/",
     codeLink: "https://github.com/rigeda/lua-gl",
   },
@@ -690,7 +683,7 @@ export const projects = [
     description:
       "Split LuaRocks, Lua's package manager, into 7 standalone modules with Teal type definitions and Busted unit tests.",
     tags: ["Open-Source"],
-    image: images.luarocks,
+    scene: "luarocks",
     codeLink: "https://github.com/Deepak123bharat/lablua-submission",
   },
 ];

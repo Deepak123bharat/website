@@ -1,57 +1,35 @@
-import React, { useState } from "react";
-import { HiMenuAlt4, HiX } from "react-icons/hi";
-import { motion } from "framer-motion";
-
-import { images, navItems } from "../../constants";
+import React, { useEffect, useRef, useState } from "react";
+import { FiBookOpen, FiCode, FiMenu, FiX } from "react-icons/fi";
+import { navItems } from "../../constants";
 import ThemeToggle from "../ThemeToggle";
 import "./Navbar.scss";
 
-const Navbar = () => {
-  const [toggle, setToggle] = useState(false);
-
-  return (
-    <nav className="app__navbar">
-      <div className="app__navbar-logo">
-        <a href="#home">
-          <img src={images.logo} alt="Deepak Rathore" />
-        </a>
-      </div>
-      <ul className="app__navbar-links">
-        {navItems.map((item) => (
-          <li className="app__flex p-text" key={`link-${item.id}`}>
-            <div />
-            <a href={`#${item.id}`}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
-
-      <div className="app__navbar-actions">
-        <ThemeToggle />
-
-        <div className="app__navbar-menu">
-          <HiMenuAlt4 onClick={() => setToggle(true)} />
-
-          {toggle && (
-            <motion.div
-              whileInView={{ x: [300, 0] }}
-              transition={{ duration: 0.85, ease: "easeOut" }}
-            >
-              <HiX onClick={() => setToggle(false)} />
-              <ul>
-                {navItems.map((item) => (
-                  <li key={item.id}>
-                    <a href={`#${item.id}`} onClick={() => setToggle(false)}>
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-        </div>
-      </div>
+export default function Navbar({ openGuide }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const menu = useRef(null);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+    }, { rootMargin: "-15% 0px -65%" });
+    document.querySelectorAll("main > section[id]").forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+  return <header className="masthead"><div className="nav-inner">
+    <a className="wordmark" href="#home" aria-label="Deepak Rathore, home">
+      <i className="studio-mark" aria-hidden="true"><FiCode /></i>Deepak<span>.dev</span>
+    </a>
+    <nav id="main-nav" aria-label="Portfolio" className={open ? "nav-links open" : "nav-links"} onKeyDown={e => {
+      if (e.key === "Escape") { setOpen(false); menu.current.focus(); }
+    }}>
+      {navItems.map(item => <a href={"#" + item.id} key={item.id} aria-current={active === item.id ? "location" : undefined}
+        onClick={() => setOpen(false)}>{item.label}</a>)}
     </nav>
-  );
-};
-
-export default Navbar;
+    <div className="nav-actions"><button className="guide-link" aria-haspopup="dialog" aria-label="Open career guide" onClick={() => {setOpen(false); openGuide();}}>
+      <FiBookOpen /><span className="guide-label">Career guide</span><span className="guide-label-short">Guide</span></button><ThemeToggle />
+      <button ref={menu} className="nav-menu" aria-expanded={open} aria-controls="main-nav"
+        aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(value => !value)}>{open ? <FiX /> : <FiMenu />}</button>
+    </div>
+  </div></header>;
+}

@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import {
   FaCertificate,
   FaCodeBranch,
@@ -33,9 +32,7 @@ const Experience = () => (
 
     <div className="app__exp-timeline">
       {experiences.map((exp) => (
-        <motion.article
-          whileInView={{ opacity: [0, 1] }}
-          transition={{ duration: 0.5 }}
+        <article
           className="app__exp-item"
           key={`${exp.company}-${exp.period}`}
         >
@@ -51,7 +48,6 @@ const Experience = () => (
                 exp.company
               )}
             </p>
-            <p className="p-text app__exp-meta">{exp.location}</p>
             {exp.product && (
               <p className="p-text app__exp-product">
                 {exp.productLink ? (
@@ -88,7 +84,7 @@ const Experience = () => (
               ))}
             </div>
           </div>
-        </motion.article>
+        </article>
       ))}
     </div>
 

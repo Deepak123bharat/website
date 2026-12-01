@@ -1,254 +1,38 @@
-.app__navbar {
-  width: 100%;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding: 1rem 2rem;
-  background: var(--navbar-bg);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1px solid var(--navbar-border);
-  position: fixed;
-  z-index: 2;
-  transition: background-color 0.3s ease-in-out;
+.masthead { position: sticky; top: 0; z-index: 30; background: var(--surface-color); border-bottom: 1px solid var(--lightGray-color); }
+.nav-inner { max-width: 1264px; margin: auto; padding: 0 clamp(1rem,4vw,3.75rem); height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.wordmark { display: inline-flex; align-items: center; font-size: 1.3rem; font-weight: 800; text-decoration: none; letter-spacing: -.065em; white-space: nowrap;
+  span {color: var(--secondary-color);}
 }
-
-.app__navbar-logo {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-
-  img {
-    width: 60px;
-    height: 30px;
-    filter: var(--logo-filter);
-
-    @media screen and (min-width: 2000px) {
-      width: 180px;
-      height: 40px;
-    }
-  }
+.studio-mark {
+  display:grid; place-items:center; width:30px; height:30px; margin-right:.6rem;
+  color:var(--saffron-ink); background:var(--saffron); border-radius:7px; box-shadow:3px 3px 0 #edc29a;
+  svg {width:20px; height:20px; stroke-width:2.2;}
 }
-
-.app__navbar-links {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  list-style: none;
-
-  li {
-    margin: 0 1rem;
-    cursor: pointer;
-
-    flex-direction: column;
-
-    div {
-      width: 5px;
-      height: 5px;
-      background: transparent;
-      border-radius: 50%;
-
-      margin-bottom: 5px;
-    }
-
-    a {
-      color: var(--gray-color);
-      text-decoration: none;
-      flex-direction: column;
-
-      text-transform: uppercase;
-      font-weight: 500;
-
-      transition: all 0.3s ease-in-out;
-
-      &:hover {
-        color: var(--secondary-color);
-      }
-    }
-
-    &:hover {
-      div {
-        // background: var(--secondary-color);
-        display: hidden;
-      }
-    }
-  }
-
-  @media screen and (max-width: 900px) {
-    display: none;
-  }
+.nav-links,.nav-actions { display:flex; align-items:center; }
+.nav-links {gap:clamp(.6rem,1.35vw,1.25rem);
+  a { padding:.5rem 0; color:var(--gray-color); text-decoration:none; font-size:.9rem; font-weight:600; }
+  a:hover,a[aria-current] {color:var(--secondary-color);}
 }
-
-.app__navbar-menu {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  position: relative;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--secondary-color);
-
-
-  svg {
-    width: 70%;
-    height: 70%;
-    color: var(--on-accent-color);
-  }
-
-  div {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    z-index: 5;
-
-    padding: 1rem;
-
-    width: 80%;
-    height: 100vh;
-    
-    display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
-    flex-direction: column;
-    
-    background: url('../../assets/bgWhite.png');
-    background-color: var(--surface-color);
-    background-size: cover;
-    background-repeat: repeat;
-
-    /* top box shadow */
-    box-shadow: 0px 0px 20px rgba(168, 168, 168, 0.15);
-
-    svg {
-      width: 35px;
-      height: 35px;
-      color: var(--secondary-color);
-      margin: 0.5rem 1rem;
-    }
-
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      width: 100%;
-
-      display: flex;
-      justify-content: flex-start;
-      align-items: flex-start;
-      flex-direction: column;
-
-      li {
-        margin: 1rem;
-
-        a {
-          color: var(--gray-color);
-          text-decoration: none;
-          font-size: 1rem;
-          text-transform: uppercase;
-          font-weight: 500;
-
-          transition: all 0.3s ease-in-out;
-
-          &:hover {
-            color: var(--secondary-color);
-            
-          }
-        }
-      }
-     
-    }
-
-    @media screen and (min-width: 900px) {
-      display: none;
-    }
-  }
-
-  @media screen and (min-width: 900px) {
-    display: none;
-  }
+.nav-actions {gap:.55rem;
+  button { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; height:36px; border-radius:7px; border:1px solid var(--lightGray-color); background:var(--surface-color); color:var(--black-color); }
+  svg {width:18px; height:18px;}
+  .guide-link {padding:0 .8rem; border-color:var(--secondary-color); color:var(--secondary-color); background:var(--accent-tint); font-size:.88rem; font-weight:700;}
+  .theme-toggle,.nav-menu {width:36px;}
+  .nav-menu {display:none;}
+  .guide-label-short {display:none;}
 }
-
-// The light background texture doesn't suit the dark theme.
-[data-theme="dark"] .app__navbar-menu div {
-  background-image: none;
+@media (max-width: 1030px) {
+  .nav-actions .nav-menu {display:inline-flex;}
+  .nav-links {display:none;}
+  .nav-links.open {display:grid; grid-template-columns:repeat(2,1fr); position:absolute; top:100%; inset-inline:0; padding:1rem 5%; gap:.3rem 1rem; background:var(--surface-color); border-bottom:1px solid var(--lightGray-color); box-shadow:0 8px 15px #281d2810;}
 }
+@media (max-width: 420px) { .nav-inner {height:60px; gap:.4rem;} .studio-mark {width:27px; margin-right:.35rem;} .nav-actions {gap:.3rem;} }
 
-.app__navbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+@media (min-width: 371px) and (max-width: 450px) {
+  .guide-link .guide-label {display:none;}
+  .guide-link .guide-label-short {display:inline;}
 }
-
-// Light/dark switch: the knob slides from the sun (left) to the moon (right).
-.app__theme-toggle {
-  position: relative;
-  flex-shrink: 0;
-  width: 60px;
-  height: 30px;
-  padding: 0 7px;
-  border-radius: 999px;
-  border: 1px solid var(--lightGray-color);
-  background-color: var(--surface-color);
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  cursor: pointer;
-  transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
-
-  svg {
-    position: relative;
-    z-index: 1;
-    width: 15px;
-    height: 15px;
-    color: var(--gray-color);
-    transition: color 0.3s ease-in-out;
-  }
-
-  .app__theme-toggle-sun {
-    color: var(--on-accent-color);
-  }
-
-  .app__theme-toggle-knob {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background-color: var(--secondary-color);
-    transition: transform 0.3s ease-in-out;
-  }
-
-  &.is-dark {
-    .app__theme-toggle-knob {
-      transform: translateX(30px);
-    }
-
-    .app__theme-toggle-sun {
-      color: var(--gray-color);
-    }
-
-    .app__theme-toggle-moon {
-      color: var(--on-accent-color);
-    }
-  }
-
-  &:hover {
-    border-color: var(--secondary-color);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--secondary-color);
-    outline-offset: 2px;
-  }
+@media (max-width: 370px) {
+  .nav-actions .guide-link {width:36px; padding:0;}
+  .guide-link span {display:none;}
 }

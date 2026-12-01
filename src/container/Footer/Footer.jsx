@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { HiCheck, HiOutlineClipboardCopy, HiOutlineMail } from "react-icons/hi";
 
-import { images, profile } from "../../constants";
+import { FiLinkedin, FiPhone } from "react-icons/fi";
+import { profile } from "../../constants";
 import { AppWrap, MotionWrap } from "../../wrapper";
 import "./Footer.scss";
 
@@ -10,19 +11,18 @@ const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
 )}`;
 
 const contactCards = [
-  { label: "Email", value: profile.email, href: mailto, icon: images.email },
+  { label: "Email", value: profile.email, href: mailto, icon: HiOutlineMail },
   {
     label: "Phone",
     value: profile.phone,
     href: `tel:${profile.phone.replace(/\s/g, "")}`,
-    icon: images.mobile,
+    icon: FiPhone,
   },
   {
     label: "LinkedIn",
     value: profile.name,
     href: profile.linkedin,
-    icon: images.linkedin,
-    mono: true,
+    icon: FiLinkedin,
     external: true,
   },
 ];
@@ -81,11 +81,7 @@ const Footer = () => {
             key={card.label}
             {...(card.external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
-            <img
-              src={card.icon}
-              alt=""
-              className={card.mono ? "app__icon-mono" : undefined}
-            />
+            <card.icon aria-hidden="true" />
             <div>
               <p className="p-text app__footer-card-label">{card.label}</p>
               <p className="p-text app__footer-card-value">{card.value}</p>

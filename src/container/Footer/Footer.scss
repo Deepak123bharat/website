@@ -12,7 +12,7 @@
 .app__footer-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
   margin-top: 2rem;
 }
@@ -91,7 +91,8 @@
 
     transition: all 0.3s ease-in-out;
 
-    img {
+    svg {
+      color: var(--secondary-color);
       width: 40px;
       height: 40px;
       flex-shrink: 0;
@@ -129,7 +130,7 @@
     max-width: 600px;
     margin-top: 1rem;
     font-size: 1rem;
-    text-align: center;
+    text-align: left;
 
     @media screen and (min-width: 2000px) {
       max-width: 1100px;

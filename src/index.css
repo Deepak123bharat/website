@@ -1,61 +1,51 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Text:ital@0;1&display=swap");
 
 :root {
-  --font-base: "DM Sans", sans-serif;
-
-  --primary-color: #edf2f8;
-  --secondary-color: #313bac;
-  --secondary-hover-color: #2430af;
-  --black-color: #030303;
-  --lightGray-color: #e4e4e4;
-  --gray-color: #6b7688;
-  --brown-color: #46364a;
-  --white-color: #ffffff;
-
-  /* Theme-aware tokens; dark values are set under [data-theme="dark"]. */
-  --surface-color: #ffffff; /* cards and white sections */
-  --on-accent-color: #ffffff; /* text and icons on --secondary-color */
-  --dot-color: #cbcbcb;
-  --card-pink-color: #fef4f5;
-  --card-blue-color: #f2f7fb;
-  --navbar-bg: rgba(255, 255, 255, 0.25);
-  --navbar-border: rgba(255, 255, 255, 0.18);
-  --icon-filter: none; /* for the black PNG icons */
-  --icon-blend: multiply;
-  --logo-filter: none;
-
+  --font-base: "DM Sans", "Segoe UI", sans-serif;
+  --serif: "DM Serif Text", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --saffron: #ff9933;
+  --saffron-ink: #342216;
+  --primary-color: #fff;
+  --surface-color: #fff;
+  --tint: #fffbf6;
+  --accent-tint: #fff0dc;
+  --secondary-color: #984200;
+  --secondary-hover-color: #793200;
+  --black-color: #302823;
+  --gray-color: #60584f;
+  --lightGray-color: #e4dcd4;
+  --on-accent-color: #fff;
+  --white-color: #fff;
+  --card-pink-color: #fff3e1;
+  --card-blue-color: #fbf5ed;
   color-scheme: light;
 }
-
 [data-theme="dark"] {
-  --primary-color: #0f172a;
-  --secondary-color: #818cf8;
-  --secondary-hover-color: #a5b4fc;
-  --black-color: #e2e8f0;
-  --lightGray-color: #334155;
-  --gray-color: #94a3b8;
-
-  --surface-color: #1e293b;
-  --on-accent-color: #0f172a;
-  --dot-color: #475569;
-  --card-pink-color: #2a2235;
-  --card-blue-color: #172338;
-  --navbar-bg: rgba(15, 23, 42, 0.75);
-  --navbar-border: rgba(148, 163, 184, 0.12);
-  --icon-filter: invert(1);
-  --icon-blend: screen;
-  --logo-filter: brightness(0) invert(1);
-
+  --primary-color: #211c19;
+  --surface-color: #2a2420;
+  --tint: #28221e;
+  --accent-tint: #432f20;
+  --secondary-color: #ffae60;
+  --secondary-hover-color: #ffc991;
+  --black-color: #fff7f0;
+  --gray-color: #d6c8bd;
+  --lightGray-color: #57483c;
+  --on-accent-color: #342216;
+  --card-pink-color: #38291f;
+  --card-blue-color: #332b25;
   color-scheme: dark;
 }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: 5.25rem; }
+@media (prefers-reduced-motion: no-preference) { html {scroll-behavior: smooth;} }
+html:has([data-playback="paused"]) { scroll-behavior: auto; }
+body { font-family: var(--font-base); color: var(--black-color); background: var(--primary-color); }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--secondary-color); outline-offset: 4px; }
+::selection { background: #ffdbb1; color: var(--saffron-ink); }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--primary-color);
-}
+.artwork { display: contents; }

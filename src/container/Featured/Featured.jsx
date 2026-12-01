@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import { Artwork } from "../../components/Artwork";
 import { HiX } from "react-icons/hi";
 
 import { AppWrap, MotionWrap } from "../../wrapper";
@@ -83,8 +84,8 @@ const CaseStudy = ({ study, onClose }) => {
         {study.screenshots?.length > 0 && (
           <div className="app__case-shots">
             {study.screenshots.map((shot) => (
-              <figure key={shot.src}>
-                <img src={shot.src} alt={shot.alt} loading="lazy" />
+              <figure key={shot.scene || shot.src}>
+                {shot.scene ? <Artwork scene={shot.scene} alt={shot.alt} /> : <img src={shot.src} alt={shot.alt} loading="lazy" />}
                 {shot.caption && <figcaption>{shot.caption}</figcaption>}
               </figure>
             ))}
@@ -157,38 +158,33 @@ const CaseStudy = ({ study, onClose }) => {
 };
 
 const Featured = () => {
+  const [expanded, setExpanded] = useState(false);
+  const highlights = ["triage-assistant", "return-risk-score", "roslyn-contributions"];
+  const visibleStudies = expanded ? featuredWork : featuredWork.filter(study => highlights.includes(study.id));
   const [activeId, setActiveId] = useState(null);
   const close = useCallback(() => setActiveId(null), []);
   const active = featuredWork.find((study) => study.id === activeId);
 
   return (
     <>
-      <h2 className="head-text">
-        Featured <span>Work</span>
-      </h2>
-      <p className="p-text app__featured-intro">
-        Case studies from production and open-source work: what I built, the
-        problems I ran into, and what shipped.
-      </p>
-
-      <div className="app__featured-grid">
-        {featuredWork.map((study) => (
-          <article className="app__featured-card" key={study.id}>
-            <p className="app__featured-label">{study.label}</p>
-            <h3>{study.title}</h3>
-            <p className="p-text">{study.tagline}</p>
-            <div className="app__featured-tech">
-              {study.tech.slice(0, 4).map((tech) => (
-                <span key={tech}>{tech}</span>
-              ))}
+      <div className="featured-heading">
+        <div><h2 className="head-text">Featured work<span>.</span></h2>
+          <p className="p-text">Case studies from production systems and open-source projects.</p></div>
+        <button className="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="study-grid">
+          {expanded ? "Show highlights" : `View all ${featuredWork.length} studies`}
+        </button>
+      </div>
+      <div className="study-grid" id="study-grid">
+        {visibleStudies.map(study => (
+          <article className="study-card" key={study.id}>
+            <div className="study-art"><Artwork scene={study.scene} /></div>
+            <div className="study-copy">
+              <p className="app__featured-label">{study.label}</p>
+              <h3>{study.title}</h3><p className="p-text">{study.tagline}</p>
+              <div className="app__featured-tech">{study.tech.slice(0, 3).map(tech => <span key={tech}>{tech}</span>)}</div>
+              <button className="app__featured-open" onClick={() => setActiveId(study.id)}
+                aria-label={`Read case study: ${study.title}`}>Read case study</button>
             </div>
-            <button
-              type="button"
-              className="app__featured-open"
-              onClick={() => setActiveId(study.id)}
-            >
-              View case study <span aria-hidden="true">→</span>
-            </button>
           </article>
         ))}
       </div>

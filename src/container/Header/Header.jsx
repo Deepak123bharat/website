@@ -3,6 +3,7 @@ import { FiBookOpen, FiBriefcase, FiCode, FiFileText, FiMousePointer, FiPause, F
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { images, profile } from "../../constants";
 import { Artwork, artUrl, usePlayback } from "../../components/Artwork";
+import BookingLink from "../../components/BookingLink";
 import DeskMotion from "./DeskMotion";
 import "./Header.scss";
 
@@ -23,11 +24,12 @@ export default function Header({ openGuide }) {
           <h1 id="intro-name">Deepak<br/><em>Rathore<span>.</span></em></h1>
           <p className="hero-intro">I build web apps and APIs, from a returns platform for retailers to AI-assisted feedback triage for Microsoft’s Roslyn team.</p>
           <div className="hero-actions">
-            <a className="button primary" href="#featured"><FiBriefcase />Explore my work</a>
+            <BookingLink className="button primary" />
             <a className="button" href={profile.resume} target="_blank" rel="noreferrer"><FiFileText />View résumé</a>
           </div>
           <div className="hero-byline">
             <Artwork gif={images.profile} poster={artUrl("profile-poster.png")} alt={profile.name} width="36" height="36" loading="eager" />
+            <a href="#featured"><FiBriefcase aria-hidden="true" />My work</a>
             <a href={profile.github} target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" />GitHub</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer"><FaLinkedinIn aria-hidden="true" />LinkedIn</a>
           </div>
@@ -37,6 +39,7 @@ export default function Header({ openGuide }) {
             <Artwork scene="studio-desk" imageRef={deskImage} poster={artUrl("studio-desk.webp")} loading="eager"
               alt="Illustrated engineering desk with a code monitor, an open notebook, and a document folder" width="1080" height="720" />
             {playing && <DeskMotion imageRef={deskImage} />}
+            <BookingLink className="desk-pin pin-booking" />
             {deskObjects.map(({ id, label, icon: Icon }) => (
               <button type="button" key={id} className={"desk-pin pin-" + id}
                 aria-label={"Explore " + label.toLowerCase()} aria-haspopup="dialog" onClick={() => openGuide(id)}>

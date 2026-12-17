@@ -65,6 +65,7 @@ export const profile = {
   summary:
     "Full-stack and AI developer with 6 years building web apps, APIs and integrations in TypeScript, Go, Python, Node.js, React/Next.js, and PostgreSQL. Built an MCP-based AI triage assistant for Microsoft's Roslyn team and explainable return-fraud scoring for a Shopify returns app, worked on GoKwik's Python RTO risk-score API, and contributed to Microsoft's open-source C# compiler Roslyn and the Kubernetes UI Skyhook Radar. Experienced with webhook-driven integrations and automated testing.",
   email: "dsrdeepak8@gmail.com",
+  calendly: "https://calendly.com/dsrdeepak8/15min",
   phone: "+91 7742798638",
   linkedin: "https://www.linkedin.com/in/deepak-singh-rathore-a100aa181/",
   github: "https://github.com/Deepak123bharat",

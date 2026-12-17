@@ -3,6 +3,7 @@ import { HiCheck, HiOutlineClipboardCopy, HiOutlineMail } from "react-icons/hi";
 
 import { FiLinkedin, FiPhone } from "react-icons/fi";
 import { profile } from "../../constants";
+import BookingLink from "../../components/BookingLink";
 import { AppWrap, MotionWrap } from "../../wrapper";
 import "./Footer.scss";
 
@@ -48,12 +49,13 @@ const Footer = () => {
       </h2>
 
       <p className="p-text app__footer-intro">
-        Have a role or project in mind? The quickest way to reach me is email,
-        or connect with me on LinkedIn.
+        Have a role or project in mind? Book a 15-minute call, send me an email,
+        or connect on LinkedIn.
       </p>
 
       <div className="app__footer-actions">
-        <a className="app__footer-btn" href={mailto}>
+        <BookingLink className="app__footer-btn" />
+        <a className="app__footer-btn app__footer-btn--ghost" href={mailto}>
           <HiOutlineMail aria-hidden="true" /> Email Me
         </a>
         <button

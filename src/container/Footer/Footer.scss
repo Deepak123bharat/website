@@ -15,6 +15,13 @@
   justify-content: flex-start;
   gap: 1rem;
   margin-top: 2rem;
+  @media (max-width: 640px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .65rem;
+    .app__footer-btn { justify-content: center; padding: .8rem .4rem; }
+    .app__footer-btn:first-child { grid-column: 1 / -1; }
+  }
 }
 
 .app__footer-btn {

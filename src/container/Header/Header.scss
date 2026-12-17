@@ -7,7 +7,8 @@
   em {font-weight:normal;} span {color:var(--saffron);}
 }
 .hero-intro {max-width:36ch; font-size:clamp(1rem,1.4vw,1.16rem); line-height:1.55; color:var(--gray-color);}
-.hero-byline {display:flex; align-items:center; gap:1.1rem; margin-top:1.2rem;
+.hero-byline {display:flex; align-items:center; flex-wrap:wrap; gap:clamp(.6rem,1.5vw,1.1rem); margin-top:1.2rem;
+  .artwork {display:block; line-height:0;}
   img {width:36px; height:36px; object-fit:cover; border:1px solid var(--lightGray-color); border-radius:50%; background:var(--tint);}
   a {display:inline-flex; align-items:center; gap:.4rem; padding:.2rem 0; color:var(--gray-color); text-decoration:none; font-size:.875rem; font-weight:600;}
   a:hover {color:var(--secondary-color); text-decoration:underline;}
@@ -38,8 +39,15 @@
   &:hover,&:focus-visible {background:#8a3e09; color:#fff; box-shadow:0 0 0 4px #ffffff80;}
 }
 .pin-work {left:32%; top:24%;} .pin-experience {left:46%; top:78%;} .pin-documents {left:80%; top:60%;}
+.pin-booking {left:76%; top:24%; text-decoration:none; white-space:nowrap;}
+@media (max-width: 350px), (min-width: 721px) and (max-width: 870px) {
+  .hero-actions .button {padding-inline:.65rem; gap:.35rem; font-size:.875rem;}
+  .hero-byline {gap:.5rem;}
+  .hero-byline a {font-size:.8rem; gap:.25rem;}
+}
 @media(max-width:420px) {
   .desk-pin {padding:.35rem .45rem; gap:.28rem; font-size:.8rem;}
+  .pin-experience {left:40%; top:81%;}
   .studio-desk figcaption {padding:.55rem .7rem;}
 }
 .proof-strip {display:grid; grid-template-columns:repeat(3,1fr); list-style:none; margin:clamp(2rem,4.1vw,3.75rem) 0 0; padding:1.1rem 0; border-block:1px solid var(--lightGray-color);

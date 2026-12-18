@@ -6,6 +6,7 @@ import { HiX } from "react-icons/hi";
 
 import { AppWrap, MotionWrap } from "../../wrapper";
 import { featuredWork } from "../../constants";
+import { track } from "../../analytics";
 import "./Featured.scss";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -182,7 +183,10 @@ const Featured = () => {
               <p className="app__featured-label">{study.label}</p>
               <h3>{study.title}</h3><p className="p-text">{study.tagline}</p>
               <div className="app__featured-tech">{study.tech.slice(0, 3).map(tech => <span key={tech}>{tech}</span>)}</div>
-              <button className="app__featured-open" onClick={() => setActiveId(study.id)}
+              <button className="app__featured-open" onClick={() => {
+                track("case_study_open", { project_name: study.id });
+                setActiveId(study.id);
+              }}
                 aria-label={`Read case study: ${study.title}`}>Read case study</button>
             </div>
           </article>

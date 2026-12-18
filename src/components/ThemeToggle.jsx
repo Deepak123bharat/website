@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FiCheck, FiChevronDown, FiMonitor, FiMoon, FiSun } from "react-icons/fi";
 import { MdOutlineBrightness6 } from "react-icons/md";
+import { track } from "../analytics";
 
 const options = {
   system: { label: "System default", icon: FiMonitor },
@@ -62,6 +63,7 @@ export default function ThemeToggle({ onOpen }) {
     trigger.current.focus({ preventScroll: true });
   };
   const choose = value => {
+    if (value !== preference) track("theme_change", { theme_preference: value });
     setPreference(value);
     try {
       if (value === "system") localStorage.removeItem("theme");

@@ -4,6 +4,8 @@ import { HiCheck, HiOutlineClipboardCopy, HiOutlineMail } from "react-icons/hi";
 import { FiLinkedin, FiPhone } from "react-icons/fi";
 import { profile } from "../../constants";
 import BookingLink from "../../components/BookingLink";
+import AnalyticsSettings from "../../components/AnalyticsSettings";
+import { track } from "../../analytics";
 import { AppWrap, MotionWrap } from "../../wrapper";
 import "./Footer.scss";
 
@@ -34,6 +36,7 @@ const Footer = () => {
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
+      track("email_copy");
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -54,7 +57,7 @@ const Footer = () => {
       </p>
 
       <div className="app__footer-actions">
-        <BookingLink className="app__footer-btn" />
+        <BookingLink className="app__footer-btn" source="contact" />
         <a className="app__footer-btn app__footer-btn--ghost" href={mailto}>
           <HiOutlineMail aria-hidden="true" /> Email Me
         </a>
@@ -93,6 +96,7 @@ const Footer = () => {
       </div>
 
       <div className="copyright">
+        <AnalyticsSettings />
         <p className="p-text">
           © {new Date().getFullYear()} {profile.name}
         </p>

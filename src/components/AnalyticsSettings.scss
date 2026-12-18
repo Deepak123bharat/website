@@ -1,0 +1,29 @@
+.analytics-settings {
+  border: 0;
+  background: transparent;
+  padding: .6rem 0;
+  color: var(--secondary-color);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.analytics-panel {
+  position: fixed;
+  z-index: 40;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: 1rem;
+  width: min(25rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: clamp(1rem, 3vw, 1.35rem);
+  border: 1px solid var(--lightGray-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+  box-shadow: 0 8px 40px #34221626;
+  h2 { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; }
+  svg, a { color: var(--secondary-color); }
+  p { margin: .6rem 0 1rem; color: var(--gray-color); font-size: .9rem; line-height: 1.5; }
+  div { display: flex; gap: .65rem; }
+  .button { flex: 1; padding-inline: .25rem; }
+}
